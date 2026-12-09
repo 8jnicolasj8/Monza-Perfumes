@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monza's Collection Fragrances — Perfumes importados originales</title>
+  <meta name="description" content="Perfumes importados 100% originales, árabes y de diseñador. Testers. Junín, Germania y envíos. Cuotas sin interés.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Monza's Collection Fragrances">
+  <meta property="og:description" content="Perfumes importados 100% originales, árabes y de diseñador. Junín, Germania y envíos.">
+  <meta property="og:image" content="assets/logo/logo.png">
+  <meta property="og:locale" content="es_AR">
+  <link rel="icon" href="assets/logo/monograma.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Preloader inline: se ve antes de que cargue el JS */
+    #preloader {
+      position: fixed; inset: 0; z-index: 500;
+      display: grid; place-items: center;
+      background: #0A0A0A;
+      transition: opacity 350ms ease;
+    }
+    #preloader.preloader--fuera { opacity: 0; pointer-events: none; }
+    .sin-preloader #preloader { display: none; }
+    .preloader__halo {
+      position: relative;
+      display: grid; place-items: center;
+      width: 190px; height: 190px;
+      background: radial-gradient(circle, rgba(201,160,99,.22), rgba(201,160,99,.05) 45%, transparent 68%);
+    }
+    .preloader__logo {
+      width: 96px; height: 96px;
+      mix-blend-mode: lighten;
+      animation: latido 1.4s ease-in-out infinite;
+    }
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .preloader__logo { animation: none; }
+      #preloader { transition: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tienda.css">
+  <script>
+    try {
+      if (sessionStorage.getItem('monzas_visto')) document.documentElement.classList.add('sin-preloader');
+    } catch (e) {}
+    // Red de seguridad: si el JS principal no llega a cargar, el preloader no queda trabado.
+    window.setTimeout(function () {
+      var p = document.getElementById('preloader');
+      if (!p) return;
+      p.classList.add('preloader--fuera');
+      window.setTimeout(function () {
+        if (p.parentNode) p.parentNode.removeChild(p);
+      }, 400);
+    }, 2600);
+  </script>
+  <script type="module" src="js/tienda/main.js"></script>
+</head>
+<body>
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader__halo">
+      <img class="preloader__logo" src="assets/logo/monograma.png" alt="" width="96" height="96">
+    </div>
+  </div>
+
+  <a class="salto-contenido" href="#catalogo">Saltar al catálogo</a>
+
+  <header class="header" id="header">
+    <div class="header__inner contenedor">
+      <a class="header__logo" href="#inicio" aria-label="Monza's Collection Fragrances — Inicio">
+        <img src="assets/logo/logo.png" alt="Monza's Collection Fragrances" width="52" height="52">
+      </a>
+      <span class="header__division" aria-hidden="true"></span>
+      <nav class="header__nav" id="nav-principal" aria-label="Secciones">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#testers">Testers</a>
+        <a href="#nosotros">Nosotros</a>
+      </nav>
+      <div class="header__acciones">
+        <div class="moneda" role="group" aria-label="Elegir moneda">
+          <button type="button" class="moneda__opcion" data-moneda="ARS" aria-pressed="true">ARS</button>
+          <button type="button" class="moneda__opcion" data-moneda="USD" aria-pressed="false">USD</button>
+        </div>
+        <button type="button" class="carrito-boton" id="abrir-carrito" aria-label="Abrir carrito" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M4 6h2l2.2 10.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.5L21 9H7"/>
+            <circle cx="10.5" cy="20.5" r="1.2"/><circle cx="18" cy="20.5" r="1.2"/>
+          </svg>
+          <span class="carrito-boton__contador" id="contador-carrito" hidden>0</span>
+        </button>
+        <button class="menu-boton" type="button" id="menu-boton" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="contenedor">
+        <div class="hero__marco marco">
+          <div class="hero__texto">
+            <p class="hero__pretitulo">Monza's Collection Fragrances</p>
+            <h1 class="hero__titulo">Perfumes<br><span>100% originales</span></h1>
+            <p class="hero__bajada">Árabes y de diseñador. Junín, Germania y envíos.</p>
+            <a class="btn hero__boton" href="#catalogo">Ver catálogo</a>
+          </div>
+          <div class="hero__frasco">
+            <div class="hero__halo" aria-hidden="true"></div>
+            <img id="hero-imagen" src="assets/frasco-hero.jpg" alt="Frasco de perfume destacado" width="420" height="560">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion ocasiones" aria-labelledby="titulo-ocasiones">
+      <div class="contenedor">
+        <h2 class="titulo-seccion" id="titulo-ocasiones">Elegí tu ocasión</h2>
+        <div class="ocasiones__grilla">
+          <button class="ocasion ocasion--noche" type="button" data-ocasion="noche">
+            <img src="assets/ocasiones/noche.jpg" alt="" width="600" height="400" loading="lazy">
+            <span>Noche</span>
+          </button>
+          <button class="ocasion ocasion--diario" type="button" data-ocasion="diario">
+            <img src="assets/ocasiones/diario.jpg" alt="" width="600" height="400" loading="lazy">
+            <span>Diario</span>
+          </button>
+          <button class="ocasion ocasion--dulces" type="button" data-ocasion="dulces">
+            <img src="assets/ocasiones/dulces.jpg" alt="" width="600" height="400" loading="lazy">
+            <span>Dulces</span>
+          </button>
+          <button class="ocasion ocasion--frescos" type="button" data-ocasion="frescos">
+            <img src="assets/ocasiones/frescos.jpg" alt="" width="600" height="400" loading="lazy">
+            <span>Frescos</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion catalogo" id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="contenedor">
+        <h2 class="titulo-seccion" id="titulo-catalogo">Catálogo</h2>
+        <div class="filtros" id="filtros">
+          <div class="chips" id="chips-ocasion" role="group" aria-label="Filtrar por ocasión">
+            <button type="button" class="chip chip--activo" data-ocasion="" aria-pressed="true">Todos</button>
+            <button type="button" class="chip" data-ocasion="noche" aria-pressed="false">Noche</button>
+            <button type="button" class="chip" data-ocasion="diario" aria-pressed="false">Diario</button>
+            <button type="button" class="chip" data-ocasion="dulces" aria-pressed="false">Dulces</button>
+            <button type="button" class="chip" data-ocasion="frescos" aria-pressed="false">Frescos</button>
+          </div>
+          <div class="filtros__fila">
+            <label class="filtros__campo">
+              <span class="visualmente-oculto">Marca</span>
+              <select id="filtro-marca">
+                <option value="">Todas las marcas</option>
+              </select>
+            </label>
+            <button type="button" class="chip" id="filtro-tester" aria-pressed="false">Solo testers</button>
+            <label class="filtros__busqueda">
+              <span class="visualmente-oculto">Buscar por nombre</span>
+              <input type="search" id="filtro-busqueda" placeholder="Buscar perfume…" autocomplete="off">
+            </label>
+          </div>
+        </div>
+        <p class="catalogo__resumen" id="catalogo-resumen" aria-live="polite"></p>
+        <div class="grilla" id="grilla"></div>
+      </div>
+    </section>
+
+    <section class="seccion comparaciones" id="comparaciones" aria-labelledby="titulo-comparaciones" hidden>
+      <div class="contenedor">
+        <h2 class="titulo-seccion" id="titulo-comparaciones">Si te gusta este <em>/</em> amarás este</h2>
+        <div class="comparaciones__lista" id="lista-comparaciones"></div>
+      </div>
+    </section>
+
+    <section class="seccion testers" id="testers" aria-labelledby="titulo-testers">
+      <div class="contenedor">
+        <div class="testers__marco marco">
+          <h2 class="titulo-seccion" id="titulo-testers">¿Qué es un tester?</h2>
+          <div class="testers__cuerpo">
+            <div class="testers__cajas">
+              <figure class="tester-caja">
+                <div class="tester-caja__visual">
+                  <span class="caja caja--regular" aria-hidden="true"></span>
+                  <img src="assets/placeholder-frasco.svg" alt="" width="120" height="192" loading="lazy">
+                </div>
+                <figcaption>Caja regular</figcaption>
+              </figure>
+              <figure class="tester-caja">
+                <div class="tester-caja__visual">
+                  <span class="caja caja--tester" aria-hidden="true"></span>
+                  <img src="assets/placeholder-frasco.svg" alt="" width="120" height="192" loading="lazy">
+                </div>
+                <figcaption>Caja tester</figcaption>
+              </figure>
+            </div>
+            <p class="testers__texto">Mismo perfume, 100% original, caja simple y mejor precio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion nosotros" id="nosotros" aria-labelledby="titulo-nosotros">
+      <div class="contenedor">
+        <h2 class="titulo-seccion" id="titulo-nosotros">Quiénes somos</h2>
+        <div class="nosotros__grilla">
+          <article class="hermano" id="hermano-1">
+            <div class="hermano__circulo">
+              <img src="assets/logo/monograma.png" alt="" width="88" height="88">
+            </div>
+            <p class="hermano__nombre" hidden></p>
+            <a class="hermano__instagram" href="#" hidden target="_blank" rel="noopener noreferrer">Instagram</a>
+          </article>
+          <p class="nosotros__texto" id="nosotros-texto">Somos dos hermanos apasionados por las fragancias.</p>
+          <article class="hermano" id="hermano-2">
+            <div class="hermano__circulo">
+              <img src="assets/logo/monograma.png" alt="" width="88" height="88">
+            </div>
+            <p class="hermano__nombre" hidden></p>
+            <a class="hermano__instagram" href="#" hidden target="_blank" rel="noopener noreferrer">Instagram</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner contenedor">
+      <a class="footer__logo" href="#inicio" aria-label="Monza's Collection Fragrances — Inicio">
+        <img src="assets/logo/logo.png" alt="Monza's Collection Fragrances" width="72" height="72">
+      </a>
+      <p class="footer__lugar">Junín · Germania · Envíos</p>
+      <a class="footer__instagram" id="footer-instagram" href="https://www.instagram.com/monzas_collections/" target="_blank" rel="noopener noreferrer">@monzas_collections</a>
+      <p class="footer__cuotas" id="footer-cuotas" hidden>3 cuotas sin interés</p>
+    </div>
+  </footer>
+
+  <dialog id="ficha" class="ficha" aria-labelledby="ficha-titulo">
+    <div class="ficha__cuerpo" id="ficha-cuerpo"></div>
+  </dialog>
+
+  <div class="carrito-fondo" id="carrito-fondo" hidden></div>
+  <aside class="carrito" id="carrito" role="dialog" aria-modal="true" aria-labelledby="carrito-titulo" aria-hidden="true">
+    <div class="carrito__marco marco">
+      <header class="carrito__cabecera">
+        <h2 id="carrito-titulo">Tu carrito</h2>
+        <button type="button" class="carrito__cerrar" id="cerrar-carrito" aria-label="Cerrar carrito">×</button>
+      </header>
+      <div class="carrito__items" id="carrito-items"></div>
+      <form class="carrito__form" id="carrito-form" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+        </div>
+        <fieldset class="opciones">
+          <legend>Entrega</legend>
+          <label><input type="radio" name="entrega" value="junin" checked> <span>Retiro en Junín</span></label>
+          <label><input type="radio" name="entrega" value="germania"> <span>Retiro en Germania</span></label>
+          <label><input type="radio" name="entrega" value="envio"> <span>Envío</span></label>
+        </fieldset>
+        <div class="campo" id="campo-localidad" hidden>
+          <label for="localidad">Localidad</label>
+          <input id="localidad" name="localidad" type="text" autocomplete="address-level2">
+        </div>
+        <fieldset class="opciones">
+          <legend>Pago</legend>
+          <label><input type="radio" name="pago" value="efectivo" checked> <span>Efectivo</span></label>
+          <label><input type="radio" name="pago" value="transferencia"> <span>Transferencia</span></label>
+          <label id="opcion-cuotas" hidden><input type="radio" name="pago" value="cuotas"> <span id="texto-cuotas">3 cuotas</span></label>
+        </fieldset>
+        <p class="aviso-error" id="carrito-error" role="alert"></p>
+        <div class="carrito__total">
+          <span>Total</span>
+          <strong id="carrito-total">$0</strong>
+        </div>
+        <button class="btn btn--lleno carrito__enviar" type="submit" id="boton-whatsapp">Pedir por WhatsApp</button>
+        <p class="nota" id="whatsapp-no-config" hidden>WhatsApp no configurado.</p>
+      </form>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

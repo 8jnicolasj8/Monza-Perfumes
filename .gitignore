@@ -1,0 +1,7 @@
+# Herramientas del proyecto (no se publican)
+.freebuff/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

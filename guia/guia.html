@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Guía de uso — Monza's Collection Fragrances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#F2EDE3;
+  --tinta:#221B14;
+  --tinta-suave:#5F574B;
+  --oro:#8C6239;
+  --oro-claro:#C9A063;
+  --oro-palido:#E4D3B2;
+  --negro:#0A0A0A;
+  --linea:#CDBEA4;
+  --caja:#E9E0CF;
+}
+@page{ size:A4; margin:0; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; background:#7d7466; }
+body{
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  color:var(--tinta);
+  font-size:10pt;
+  line-height:1.45;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+p{ margin:0 0 3mm; }
+.pagina{
+  position:relative;
+  width:210mm;
+  height:297mm;
+  padding:15mm 16mm 16mm;
+  background:var(--fondo);
+  overflow:hidden;
+  page-break-after:always;
+  break-after:page;
+  margin:0 auto;
+}
+.pagina:last-child{ page-break-after:auto; break-after:auto; }
+.pagina--negra{ background:var(--negro); color:var(--fondo); }
+
+/* Cabecera y pie */
+.cab{
+  display:flex; justify-content:space-between; align-items:baseline;
+  padding-bottom:3mm; margin-bottom:7mm;
+  border-bottom:.35mm solid var(--oro-claro);
+  font-size:7.5pt; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--oro);
+}
+.cab span:last-child{ color:var(--tinta-suave); letter-spacing:.12em; }
+.pie{
+  position:absolute; left:16mm; right:16mm; bottom:7mm;
+  display:flex; justify-content:space-between; align-items:baseline;
+  font-size:7pt; letter-spacing:.1em; color:#8B8172;
+  border-top:.25mm solid var(--linea); padding-top:2mm;
+}
+.pie .n{ font-family:'Cinzel',serif; font-size:9pt; color:var(--oro); }
+
+/* Titulares */
+.kicker{
+  font-family:'Jost',sans-serif; font-size:8pt; font-weight:500;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--oro);
+  margin:0 0 3mm;
+}
+h1{
+  font-family:'Cinzel',serif; font-weight:400; font-size:24pt; line-height:1.12;
+  letter-spacing:.02em; margin:0 0 4mm; color:var(--tinta);
+}
+h2{
+  font-family:'Cormorant Garamond',serif; font-weight:600; font-size:14pt;
+  margin:0 0 2mm; color:var(--tinta);
+}
+.entrada{
+  font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13pt;
+  line-height:1.35; color:var(--tinta-suave); margin:0 0 5mm;
+}
+.titulo-mini{ font-size:8pt; letter-spacing:.2em; text-transform:uppercase; color:var(--oro); margin-bottom:2.5mm; }
+.regla{ height:.3mm; background:var(--oro-claro); margin:5mm 0; }
+
+/* Pasos */
+ol.pasos{ list-style:none; counter-reset:paso; margin:0; padding:0; }
+ol.pasos li{
+  counter-increment:paso; position:relative;
+  padding-left:9mm; margin-bottom:3.6mm;
+  font-size:9.6pt; line-height:1.4;
+}
+ol.pasos li::before{
+  content:counter(paso);
+  position:absolute; left:0; top:.3mm;
+  width:6.2mm; height:6.2mm; border-radius:50%;
+  background:var(--oro); color:#fff;
+  font-family:'Jost',sans-serif; font-weight:600; font-size:8.2pt;
+  display:flex; align-items:center; justify-content:center;
+}
+ol.pasos li strong{ font-weight:500; }
+ol.pasos--chico li{ font-size:9pt; margin-bottom:3mm; }
+
+/* Capturas */
+figure.captura{ margin:0; }
+.captura .pantalla{
+  position:relative; width:100%;
+  padding:1.6mm; background:var(--negro);
+  border:.3mm solid var(--oro-claro);
+  box-shadow:0 1.5mm 5mm rgba(34,27,20,.16);
+}
+.captura img{ display:block; width:100%; height:auto; }
+.captura figcaption{
+  margin-top:2mm; font-size:7pt; letter-spacing:.08em;
+  text-transform:uppercase; color:#7A7061; text-align:center;
+}
+.captura--ancha{ width:100%; }
+.pin{
+  position:absolute; transform:translate(-50%,-50%);
+  width:6.6mm; height:6.6mm; border-radius:50%;
+  background:var(--oro-claro); color:#1A1208;
+  border:.45mm solid #FFF5E0;
+  font-family:'Jost',sans-serif; font-weight:600; font-size:8.5pt;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 0 0 1mm rgba(10,10,10,.55);
+}
+
+.dos{ display:grid; grid-template-columns:1fr 82mm; gap:8mm; align-items:start; }
+.dos--invertido{ grid-template-columns:82mm 1fr; }
+.dos--capturas{ grid-template-columns:1fr 1fr; gap:6mm; }
+.capturas-dos{ display:flex; gap:5mm; justify-content:center; align-items:flex-start; }
+.capturas-dos .captura{ width:60mm; }
+.capturas-dos .captura--angosta{ width:56mm; }
+
+/* Cajas y notas */
+.aviso{
+  background:var(--caja);
+  border-left:1.6mm solid var(--oro);
+  padding:3.4mm 4mm;
+  font-size:9pt; line-height:1.45;
+  margin:4mm 0;
+}
+.aviso .titulo-mini{ margin-bottom:1.5mm; }
+.nota{
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:11pt; line-height:1.35; color:var(--tinta-suave);
+}
+.dato{ font-weight:500; color:var(--tinta); }
+ul.lista{ margin:0 0 3mm; padding-left:4.5mm; }
+ul.lista li{ margin-bottom:2mm; font-size:9.5pt; }
+
+/* Lista de números de Inicio */
+dl.numeros{ margin:0; display:grid; grid-template-columns:1fr 1fr; gap:3mm 7mm; }
+dl.numeros div{ border-left:.5mm solid var(--oro-claro); padding-left:3mm; }
+dl.numeros dt{ font-size:8pt; letter-spacing:.12em; text-transform:uppercase; color:var(--oro); margin-bottom:.6mm; }
+dl.numeros dd{ margin:0; font-size:8.8pt; line-height:1.35; color:var(--tinta); }
+
+/* Panel de ejemplo (cotización) */
+.panel-oro{
+  border:.35mm solid var(--oro); background:#FBF7EE;
+  padding:7mm 6mm; text-align:center;
+}
+.panel-oro .ejemplo{
+  font-family:'Cormorant Garamond',serif; font-size:15pt; color:var(--tinta-suave);
+  margin:3mm 0;
+}
+.panel-oro strong{ font-size:26pt; font-weight:600; color:var(--oro); display:block; line-height:1.1; }
+.panel-oro .cuenta{
+  font-family:'Cormorant Garamond',serif; font-size:12.5pt; color:var(--tinta);
+  border-top:.25mm solid var(--linea); padding-top:3mm; margin-top:4mm;
+}
+
+/* Portada y contratapa */
+.portada, .contratapa{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:22mm; text-align:center;
+}
+.pagina--negra.portada{ background:#000; }
+.marco-oro{
+  position:relative; width:100%; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  border:.35mm solid var(--oro);
+}
+.marco-oro::before{
+  content:""; position:absolute; inset:4mm; border:.25mm solid rgba(201,160,99,.4);
+}
+.marco-oro::after{
+  content:""; position:absolute; inset:-2mm; pointer-events:none;
+  background-image:radial-gradient(circle,var(--oro-claro) 1.4px,transparent 1.8px);
+  background-repeat:no-repeat;
+  background-size:7px 7px;
+  background-position:0 0,100% 0,0 100%,100% 100%;
+}
+.portada__logo{ width:46mm; margin-bottom:12mm; }
+.portada h1{
+  color:var(--fondo); font-size:34pt; letter-spacing:.08em;
+  margin:0 0 4mm; line-height:1.1;
+}
+.portada__sub{
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:17pt; color:var(--oro-claro); margin:0;
+}
+.portada__marca{
+  position:absolute; bottom:18mm; left:0; right:0;
+  font-size:7.5pt; letter-spacing:.3em; text-transform:uppercase; color:#9C8B72;
+}
+.contratapa h1{ color:var(--fondo); font-size:28pt; }
+.contratapa .texto{
+  max-width:105mm; color:#DCD3C4; font-size:11pt; line-height:1.55;
+  margin:0 0 10mm;
+}
+.contratapa .linea{
+  width:105mm; border-bottom:.35mm solid var(--oro-claro); height:12mm; margin:0 auto;
+}
+.contratapa .etiqueta{
+  font-size:7pt; letter-spacing:.16em; text-transform:uppercase; color:var(--oro);
+  margin-top:2mm;
+}
+
+/* Diagramas */
+.diagrama{ display:block; width:100%; height:auto; }
+.ejemplos{ display:flex; gap:6mm; margin:5mm 0; }
+.ejemplos figure{ margin:0; flex:1; }
+.ejemplos svg{ display:block; width:100%; height:auto; border:.3mm solid var(--linea); background:#FAF6EC; }
+.ejemplos figcaption{
+  text-align:center; font-size:8pt; letter-spacing:.16em; text-transform:uppercase;
+  margin-top:2mm; color:var(--oro);
+}
+.ejemplos .no figcaption{ color:#A5524A; }
+
+.pasos-numerados-index{ font-size:9.5pt; }
+.franja{
+  display:flex; align-items:center; gap:4mm;
+  border-top:.25mm solid var(--linea); padding-top:3mm; margin-top:3mm;
+  font-size:8.5pt; color:var(--tinta-suave);
+}
+.franja::before{ content:""; width:6mm; height:.35mm; background:var(--oro); }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section class="pagina pagina--negra portada">
+  <div class="marco-oro">
+    <img class="portada__logo" src="img/logo-trans.png" alt="Monza's Collection Fragrances">
+    <h1>Guía de uso</h1>
+    <p class="portada__sub">Tu tienda y tu panel</p>
+    <p class="portada__marca">Monza's Collection Fragrances</p>
+  </div>
+</section>
+
+<!-- PÁGINA 3 · 1.1 OCASIÓN -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>1 · Cómo compra un cliente</span></header>
+  <p class="kicker">1 · Cómo compra un cliente</p>
+  <h1>Primero, la ocasión</h1>
+  <div class="dos">
+    <div>
+      <p class="entrada">El cliente entra a la web, elige un perfume y les escribe por WhatsApp. Ustedes anotan la venta después.</p>
+      <ol class="pasos">
+        <li><strong>Tocá una ocasión.</strong> Noche, Diario, Dulces o Frescos. El catálogo se filtra solo y baja hasta los perfumes.</li>
+        <li>Si el cliente no sabe qué quiere, tocá <strong>Todos</strong> y mirá el catálogo completo.</li>
+        <li>Cada portada tiene su propia luz. No hace falta elegir una para ver el catálogo.</li>
+      </ol>
+      <div class="aviso">
+        <p class="titulo-mini">Un dato</p>
+        <p style="margin:0">Un perfume puede estar en más de una ocasión. Eso se elige al cargarlo, en Productos.</p>
+      </div>
+    </div>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/web-ocasiones.png" alt="Portadas de ocasiones en la web">
+        <span class="pin" style="left:25%;top:27.2%">1</span>
+      </div>
+      <figcaption>Elegí tu ocasión</figcaption>
+    </figure>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">2</span></footer>
+</section>
+
+<!-- 1.2 FILTROS Y MONEDA -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>1 · Cómo compra un cliente</span></header>
+  <p class="kicker">1 · Cómo compra un cliente</p>
+  <h1>Buscar y cambiar de moneda</h1>
+  <div class="dos">
+    <div>
+      <ol class="pasos">
+        <li><strong>Ocasión:</strong> los botones de arriba del catálogo. <strong>Todos</strong> muestra todo.</li>
+        <li><strong>Marca:</strong> abrí la lista y elegí una marca. Se armó sola con los perfumes cargados.</li>
+        <li><strong>Solo testers:</strong> tocá el botón para ver únicamente los tester.</li>
+        <li><strong>Buscar:</strong> escribí el nombre o la marca.</li>
+        <li><strong>ARS / USD:</strong> cambiá la moneda arriba a la derecha. Los precios y las cuotas se actualizan.</li>
+      </ol>
+      <p class="nota">Los filtros se pueden combinar. Por ejemplo: Noche + Lattafa + “kham”.</p>
+    </div>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/web-catalogo.png" alt="Catálogo con filtros y precios">
+        <span class="pin" style="left:31%;top:9.6%">1</span>
+        <span class="pin" style="left:43%;top:18.6%">2</span>
+        <span class="pin" style="left:88%;top:24.5%">4</span>
+        <span class="pin" style="left:62%;top:4.4%">5</span>
+      </div>
+      <figcaption>Catálogo completo</figcaption>
+    </figure>
+  </div>
+  <div class="aviso">
+    <p class="titulo-mini">Precio en pesos</p>
+    <p style="margin:0">Se calcula solo con la cotización del dólar. Si un perfume tiene <strong>Precio ARS fijo</strong>, se usa ese número y no cambia con el dólar.</p>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">3</span></footer>
+</section>
+
+<!-- 1.3 FICHA -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>1 · Cómo compra un cliente</span></header>
+  <p class="kicker">1 · Cómo compra un cliente</p>
+  <h1>La ficha del perfume</h1>
+  <div class="dos">
+    <div>
+      <p class="entrada">Tocar la foto o el nombre de un perfume abre su ficha, con el precio, las cuotas y los acordes.</p>
+      <ol class="pasos">
+        <li><strong>Precio y cuotas.</strong> Si las cuotas están activas, se ve el valor de cada una.</li>
+        <li><strong>Acordes.</strong> Son las notas del perfume: a qué huele y con qué fuerza. Las barras se llenan al abrir.</li>
+        <li><strong>Agregar al carrito.</strong> Suma una unidad.</li>
+        <li>Para cerrar, tocá la X, el fondo oscuro o la tecla de volver.</li>
+      </ol>
+      <div class="aviso">
+        <p class="titulo-mini">Sin stock</p>
+        <p style="margin:0">Si el perfume no tiene unidades, dice <strong>Sin stock</strong> y el botón queda apagado.</p>
+      </div>
+    </div>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/web-ficha.png" alt="Ficha de un perfume en el celular">
+        <span class="pin" style="left:86%;top:64.5%">1</span>
+        <span class="pin" style="left:89%;top:77.2%">2</span>
+        <span class="pin" style="left:90%;top:95%">3</span>
+      </div>
+      <figcaption>Ficha del perfume</figcaption>
+    </figure>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">4</span></footer>
+</section>
+
+<!-- 1.4 CARRITO -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>1 · Cómo compra un cliente</span></header>
+  <p class="kicker">1 · Cómo compra un cliente</p>
+  <h1>El carrito y el pedido</h1>
+  <div class="dos">
+    <div>
+      <ol class="pasos">
+        <li><strong>Cantidad:</strong> con − y + cambiás las unidades.</li>
+        <li><strong>Nombre:</strong> el del cliente.</li>
+        <li><strong>Entrega:</strong> Retiro en Junín, Retiro en Germania o Envío. Si es envío, completá la localidad.</li>
+        <li><strong>Pago:</strong> Efectivo, Transferencia o las cuotas.</li>
+        <li><strong>Pedir por WhatsApp:</strong> se abre WhatsApp con el pedido escrito. Solo falta enviar el mensaje.</li>
+      </ol>
+    </div>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/web-carrito-844.png" alt="Carrito con los datos del pedido">
+        <span class="pin" style="left:91%;top:62.5%">2</span>
+        <span class="pin" style="left:91%;top:71%">3</span>
+        <span class="pin" style="left:91%;top:78.8%">4</span>
+        <span class="pin" style="left:94.3%;top:94%">5</span>
+      </div>
+      <figcaption>Carrito completo</figcaption>
+    </figure>
+  </div>
+  <div class="aviso">
+    <p class="titulo-mini">Importante</p>
+    <p style="margin:0">Un pedido por WhatsApp <strong>todavía no es una venta</strong>. No descuenta stock. Anotalo en el panel cuando el cliente confirme.</p>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">5</span></footer>
+</section>
+
+<!-- 2. PANEL -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>2 · Entrar al panel</span></header>
+  <p class="kicker">2 · Entrar al panel</p>
+  <h1>El panel de ustedes</h1>
+  <div class="dos">
+    <div>
+      <p class="entrada">En el panel cargan los perfumes, anotan las ventas y siguen las cuotas.</p>
+      <ol class="pasos">
+        <li>Abrí la dirección de la web y agregá <strong>/admin</strong> al final. Por ejemplo: <strong>www.sutienda.com/admin</strong>.</li>
+        <li>Escribí el email y la contraseña que les dio quien armó la página.</li>
+        <li>Tocá <strong>Entrar</strong>.</li>
+        <li>En el celular, guardá la página como acceso directo para entrar más rápido.</li>
+      </ol>
+      <div class="aviso">
+        <p class="titulo-mini">Equipo ajeno</p>
+        <p style="margin:0">Si usan una computadora que no es de ustedes, tocá <strong>Cerrar sesión</strong> al terminar.</p>
+      </div>
+    </div>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/admin-login.png" alt="Pantalla de entrada al panel">
+        <span class="pin" style="left:90%;top:50%">2</span>
+        <span class="pin" style="left:90%;top:72.5%">3</span>
+      </div>
+      <figcaption>Entrada al panel</figcaption>
+    </figure>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">6</span></footer>
+</section>
+
+<!-- 3. AJUSTES -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>3 · Primera configuración</span></header>
+  <p class="kicker">3 · Primera configuración</p>
+  <h1>Ajustes: los datos de la tienda</h1>
+  <p class="entrada">Se cargan una vez. Después solo se cambian cuando hace falta.</p>
+  <div class="capturas-dos">
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/admin-ajustes.png" alt="Ajustes: cotización, WhatsApp y cuotas">
+        <span class="pin" style="left:88%;top:35%">1</span>
+        <span class="pin" style="left:88%;top:45.2%">2</span>
+        <span class="pin" style="left:88%;top:55.5%">3</span>
+      </div>
+      <figcaption>Cotización y WhatsApp</figcaption>
+    </figure>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/admin-ajustes-2.png" alt="Ajustes: Quiénes somos e Instagram">
+        <span class="pin" style="left:88%;top:20%">4</span>
+        <span class="pin" style="left:88%;top:45.2%">5</span>
+        <span class="pin" style="left:20%;top:85.5%">6</span>
+      </div>
+      <figcaption>Quiénes somos</figcaption>
+    </figure>
+  </div>
+  <ol class="pasos pasos--chico" style="margin-top:5mm">
+    <li><strong>Cotización:</strong> cuántos pesos vale un dólar. La web usa ese número para calcular los precios en pesos.</li>
+    <li><strong>WhatsApp:</strong> con código de país, sin “+” ni espacios. Ejemplo: 5491122334455.</li>
+    <li><strong>Cuotas:</strong> marcá “Mostrar cuotas sin interés” y elegí la cantidad.</li>
+    <li><strong>Quiénes somos:</strong> el texto que se lee en la web.</li>
+    <li><strong>Instagram:</strong> el usuario de cada uno, sin @.</li>
+    <li>Tocá <strong>Guardar ajustes</strong>.</li>
+  </ol>
+  <div class="aviso">
+    <p class="titulo-mini">Sin WhatsApp no hay pedido</p>
+    <p style="margin:0">Si el número está vacío, el botón del carrito queda apagado y dice “WhatsApp no configurado”.</p>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">7</span></footer>
+</section>
+
+<!-- 4. PRODUCTOS -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>4 · Productos</span></header>
+  <p class="kicker">4 · Productos</p>
+  <h1>El catálogo</h1>
+  <div class="dos">
+    <div>
+      <p class="entrada">Acá cargan cada perfume. La lista muestra marca, nombre, precios, stock y estado.</p>
+      <ol class="pasos">
+        <li><strong>Nuevo producto:</strong> para cargar un perfume.</li>
+        <li><strong>Editar:</strong> para cambiar sus datos.</li>
+        <li><strong>Desactivar:</strong> lo saca de la web sin borrarlo. Se puede volver a activar.</li>
+        <li><strong>Buscar:</strong> escribí la marca o el nombre.</li>
+      </ol>
+      <div class="aviso">
+        <p class="titulo-mini">No se borra</p>
+        <p style="margin:0">Para sacar un perfume de la web, desactivalo. Así no se pierde nada de lo que ya cargaron.</p>
+      </div>
+    </div>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/admin-productos.png" alt="Lista de productos del panel">
+        <span class="pin" style="left:80%;top:19.5%">1</span>
+        <span class="pin" style="left:46%;top:65.8%">2</span>
+        <span class="pin" style="left:67%;top:65.8%">3</span>
+      </div>
+      <figcaption>Lista de productos</figcaption>
+    </figure>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">8</span></footer>
+</section>
+
+<!-- 4.2 DATOS -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>4 · Productos</span></header>
+  <p class="kicker">4 · Productos</p>
+  <h1>Los datos del perfume</h1>
+  <div class="dos">
+    <div>
+      <ol class="pasos">
+        <li><strong>Marca, nombre y ml.</strong> Si no saben los ml, dejen el campo vacío.</li>
+        <li><strong>Precio USD:</strong> el precio en dólares.</li>
+        <li><strong>Precio ARS fijo:</strong> solo si quieren un precio en pesos distinto al calculado. No cambia con el dólar.</li>
+        <li><strong>Stock:</strong> cuántas unidades hay. Vacío = no se controla. Cero = “Sin stock”.</li>
+        <li><strong>Es tester:</strong> marcá si es tester.</li>
+        <li><strong>Destacado:</strong> el frasco que aparece en la portada de la web.</li>
+        <li><strong>Ocasiones:</strong> una o varias.</li>
+      </ol>
+      <p class="nota">Al guardar, los cambios se ven en la web.</p>
+    </div>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/admin-producto-form.png" alt="Formulario de un producto">
+        <span class="pin" style="left:90%;top:68.8%">4</span>
+        <span class="pin" style="left:90%;top:83.4%">6</span>
+        <span class="pin" style="left:7%;top:90.5%">7</span>
+      </div>
+      <figcaption>Datos del producto</figcaption>
+    </figure>
+  </div>
+  <div class="aviso">
+    <p class="titulo-mini">El stock se mueve solo</p>
+    <p style="margin:0">Al anotar una venta, el stock baja. Si anulan la venta, el stock vuelve. Si el perfume no tiene stock cargado, no se controla.</p>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">9</span></footer>
+</section>
+
+<!-- 4.3 FOTO Y ACORDES -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>4 · Productos</span></header>
+  <p class="kicker">4 · Productos</p>
+  <h1>Foto, acordes y descripción</h1>
+  <div class="dos">
+    <div>
+      <ol class="pasos">
+        <li><strong>Foto:</strong> elegí una imagen del frasco. La web la achica sola antes de guardarla.</li>
+        <li><strong>Acordes:</strong> hasta 6. Escribí el nombre, elegí un color y mové la barra para la intensidad.</li>
+        <li><strong>Descripción:</strong> dos o tres líneas. Se lee en la ficha del perfume.</li>
+        <li>Tocá <strong>Guardar cambios</strong>.</li>
+      </ol>
+      <div class="aviso">
+        <p class="titulo-mini">Probar primero</p>
+        <p style="margin:0">Antes de cargar todo el catálogo, probá con un perfume. Miralo en la web y ajustá lo que haga falta.</p>
+      </div>
+    </div>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/admin-producto-form-2.png" alt="Foto y acordes de un producto">
+        <span class="pin" style="left:90%;top:22%">1</span>
+        <span class="pin" style="left:90%;top:38%">2</span>
+      </div>
+      <figcaption>Foto y acordes</figcaption>
+    </figure>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">10</span></footer>
+</section>
+
+<!-- 5. DÓLAR -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>5 · Cambiar el dólar</span></header>
+  <p class="kicker">5 · Cambiar el dólar</p>
+  <h1>Cuando cambia el dólar</h1>
+  <div class="dos">
+    <div>
+      <ol class="pasos">
+        <li>Entrá a <strong>Ajustes</strong>.</li>
+        <li>Cambiá el número de <strong>Cotización</strong>.</li>
+        <li>Tocá <strong>Guardar ajustes</strong>.</li>
+        <li>Mirá un perfume en la web para confirmar el precio nuevo.</li>
+      </ol>
+      <div class="aviso">
+        <p class="titulo-mini">Las ventas no cambian</p>
+        <p style="margin:0">Las ventas ya anotadas guardan el precio y la cotización del día. Cambiar el dólar no las toca.</p>
+      </div>
+      <p class="nota">Los perfumes con “Precio ARS fijo” mantienen su precio en pesos.</p>
+    </div>
+    <div>
+      <div class="panel-oro">
+        <p class="titulo-mini" style="margin-bottom:3mm">Ajustes · Cotización (ARS por USD)</p>
+        <p class="ejemplo">El número dice</p>
+        <strong>1549</strong>
+        <p class="cuenta">1 dólar = $1.549<br>El mismo número para toda la web.</p>
+      </div>
+      <div class="panel-oro" style="margin-top:7mm">
+        <p class="titulo-mini" style="margin-bottom:3mm">Un perfume de USD 49</p>
+        <p class="ejemplo">En la web se ve</p>
+        <strong>$75.901</strong>
+        <p class="cuenta">Si cambiás la cotización,<br>este precio cambia solo.</p>
+      </div>
+    </div>
+  </div>
+  <div class="aviso" style="margin-top:8mm">
+    <p class="titulo-mini">Antes de mostrarla</p>
+    <p style="margin:0">Si el dólar se movió mucho, actualizá la cotización antes de pasarle la web a un cliente.</p>
+  </div>
+  <p class="nota" style="text-align:center;margin-top:6mm">El número se escribe a mano: la web no busca el dólar sola.</p>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">11</span></footer>
+</section>
+
+<!-- 6. VENTAS -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>6 · Anotar una venta</span></header>
+  <p class="kicker">6 · Anotar una venta</p>
+  <h1>Una venta, paso a paso</h1>
+  <div class="dos">
+    <div>
+      <p class="entrada">Cuando el pedido se confirma, anotalo. Así baja el stock y queda el registro.</p>
+      <ol class="pasos">
+        <li>Tocá <strong>Nueva venta</strong>.</li>
+        <li>Completá <strong>fecha</strong>, <strong>cliente</strong> y, si quieren, el teléfono.</li>
+        <li>Agregá los productos con <strong>Agregar producto</strong>.</li>
+        <li>Elegí la <strong>moneda</strong> y la <strong>forma de pago</strong>.</li>
+        <li>Tocá <strong>Registrar venta</strong>.</li>
+      </ol>
+      <div class="aviso">
+        <p class="titulo-mini">Si se equivocaron</p>
+        <p style="margin:0">Tocá <strong>Anular</strong> en la venta. El stock vuelve y la venta queda marcada como anulada. Después carguenla de nuevo.</p>
+      </div>
+    </div>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/admin-ventas.png" alt="Lista de ventas del panel">
+        <span class="pin" style="left:62%;top:18.8%">1</span>
+        <span class="pin" style="left:91.5%;top:73.4%">6</span>
+      </div>
+      <figcaption>Lista de ventas</figcaption>
+    </figure>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">12</span></footer>
+</section>
+
+<!-- 6.2 FORMAS DE PAGO -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>6 · Anotar una venta</span></header>
+  <p class="kicker">6 · Anotar una venta</p>
+  <h1>Formas de pago</h1>
+  <p class="entrada">La venta se guarda con la moneda y la forma de pago que elijan.</p>
+  <div class="capturas-dos">
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/admin-venta-form.png" alt="Formulario de una venta">
+        <span class="pin" style="left:90%;top:29.6%">1</span>
+        <span class="pin" style="left:90%;top:59.2%">2</span>
+        <span class="pin" style="left:90%;top:86%">3</span>
+      </div>
+      <figcaption>Cliente y pago</figcaption>
+    </figure>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/admin-venta-cuotas.png" alt="Cuotas propias de una venta">
+        <span class="pin" style="left:90%;top:59.7%">4</span>
+        <span class="pin" style="left:90%;top:78.3%">5</span>
+      </div>
+      <figcaption>Cuotas propias</figcaption>
+    </figure>
+  </div>
+  <div class="aviso" style="margin-top:5mm">
+    <p class="titulo-mini">Cómo elegir</p>
+    <p style="margin:0 0 2mm"><strong>Efectivo, Transferencia o Tarjeta:</strong> la venta queda saldada. Tarjeta no genera cuotas para seguir.</p>
+    <p style="margin:0 0 2mm"><strong>Cuotas propias:</strong> cuando el cliente les paga en partes. Elegí la cantidad, el primer vencimiento y si la primera cuota ya está paga.</p>
+    <p style="margin:0">Después, las cuotas se siguen en la sección <strong>Cuotas</strong>.</p>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">13</span></footer>
+</section>
+
+<!-- 7. CUOTAS -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>7 · Cobrar una cuota</span></header>
+  <p class="kicker">7 · Cobrar una cuota</p>
+  <h1>Seguir y cobrar cuotas</h1>
+  <div class="capturas-dos">
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/admin-cuotas.png" alt="Lista de cuotas por venta">
+        <span class="pin" style="left:36%;top:27.2%">1</span>
+        <span class="pin" style="left:90%;top:69.3%">2</span>
+      </div>
+      <figcaption>Cuotas por venta</figcaption>
+    </figure>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/admin-pago.png" alt="Ventana para registrar un pago">
+        <span class="pin" style="left:90%;top:49.7%">3</span>
+        <span class="pin" style="left:88%;top:68%">4</span>
+      </div>
+      <figcaption>Registrar el pago</figcaption>
+    </figure>
+  </div>
+  <ol class="pasos pasos--chico" style="margin-top:5mm">
+    <li>Entrá a <strong>Cuotas</strong>. Arriba filtrá por <strong>Atrasadas</strong> para ver lo vencido.</li>
+    <li>Buscá la venta del cliente en la lista. Ves cuántas cuotas pagó, el saldo y el próximo vencimiento.</li>
+    <li>Tocá <strong>Registrar pago</strong> en la cuota que pagaron.</li>
+    <li>Revisá la fecha y confirmá.</li>
+  </ol>
+  <div class="aviso">
+    <p class="titulo-mini">Si fue un error</p>
+    <p style="margin:0">Tocá <strong>Deshacer</strong> en la cuota pagada. Una cuota está atrasada si no se pagó y su fecha de vencimiento ya pasó.</p>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">14</span></footer>
+</section>
+
+<!-- 8. INICIO -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>8 · Inicio y comparaciones</span></header>
+  <p class="kicker">8 · Inicio y comparaciones</p>
+  <h1>Qué dice cada número</h1>
+  <div class="dos">
+    <div>
+      <dl class="numeros">
+        <div><dt>Ventas del mes</dt><dd>Cuántas ventas se anotaron este mes.</dd></div>
+        <div><dt>Total vendido</dt><dd>La suma de esas ventas. No cuenta las anuladas.</dd></div>
+        <div><dt>Cobrado en el mes</dt><dd>Efectivo, transferencia y tarjeta del mes, más las cuotas que se pagaron este mes.</dd></div>
+        <div><dt>Por cobrar</dt><dd>Todo lo que falta cobrar de cuotas.</dd></div>
+        <div><dt>Cuotas atrasadas</dt><dd>Cuotas sin pagar con fecha vencida.</dd></div>
+        <div><dt>Vencen en 7 días</dt><dd>Cuotas que vencen esta semana.</dd></div>
+      </dl>
+      <div class="aviso" style="margin-top:5mm">
+        <p class="titulo-mini">Siempre por separado</p>
+        <p style="margin:0">Los pesos y los dólares se muestran aparte. No se suman entre sí.</p>
+      </div>
+    </div>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/admin-inicio.png" alt="Resumen de Inicio en el panel">
+        <span class="pin" style="left:47.5%;top:44%">3</span>
+        <span class="pin" style="left:47.5%;top:56.5%">5</span>
+        <span class="pin" style="left:47.5%;top:69%">6</span>
+      </div>
+      <figcaption>Inicio del panel</figcaption>
+    </figure>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">15</span></footer>
+</section>
+
+<!-- 8.2 COMPARACIONES -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>8 · Inicio y comparaciones</span></header>
+  <p class="kicker">8 · Inicio y comparaciones</p>
+  <h1>“Si te gusta este / Amarás este”</h1>
+  <p class="entrada">Un par de recomendaciones que se muestra en la web: una idea y el perfume que ustedes sugieren.</p>
+  <div class="capturas-dos">
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/admin-comparaciones.png" alt="Formulario de comparaciones">
+        <span class="pin" style="left:90%;top:36%">1</span>
+        <span class="pin" style="left:90%;top:46%">2</span>
+        <span class="pin" style="left:94%;top:72%">3</span>
+      </div>
+      <figcaption>Armar el par</figcaption>
+    </figure>
+    <figure class="captura">
+      <div class="pantalla">
+        <img src="img/web-comparaciones.png" alt="Sección de comparaciones en la web">
+        <span class="pin" style="left:90%;top:28%">4</span>
+      </div>
+      <figcaption>Cómo se ve en la web</figcaption>
+    </figure>
+  </div>
+  <ol class="pasos pasos--chico" style="margin-top:5mm">
+    <li><strong>Si te gusta:</strong> escribí una idea. Por ejemplo: “los perfumes dulces”.</li>
+    <li><strong>Amarás:</strong> elegí el perfume que quieren recomendar.</li>
+    <li>Tocá <strong>Agregar par</strong>.</li>
+    <li>El par aparece en la web, en la sección “Si te gusta este / Amarás este”.</li>
+  </ol>
+  <div class="aviso">
+    <p class="titulo-mini">Si no hay pares</p>
+    <p style="margin:0">La sección no se muestra en la web. No queda un espacio vacío.</p>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">16</span></footer>
+</section>
+
+<!-- 9. FOTOS 1 -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>9 · Fotos que resaltan</span></header>
+  <p class="kicker">9 · Fotos que resaltan</p>
+  <h1>Luz, fondo y frasco</h1>
+  <p class="entrada">La foto vende. Con un teléfono y luz de día alcanza.</p>
+  <div style="display:grid;grid-template-columns:1fr 84mm;gap:7mm;align-items:start">
+    <div>
+      <h2>Luz</h2>
+      <ul class="lista">
+        <li>Al lado de una ventana, de día.</li>
+        <li>Luz suave y de costado.</li>
+        <li>Sin sol directo y sin flash.</li>
+        <li>Un cartón blanco del otro lado aclara la sombra.</li>
+      </ul>
+      <h2>Fondo</h2>
+      <ul class="lista">
+        <li>Liso y claro. Después se quita con una app y se guarda con fondo transparente.</li>
+        <li>Si no, cartulina o tela negra mate.</li>
+      </ul>
+      <h2>Frasco</h2>
+      <ul class="lista">
+        <li>Limpio, sin huellas.</li>
+        <li>De frente y con la etiqueta derecha.</li>
+      </ul>
+    </div>
+    <figure class="captura" style="background:none">
+      <svg class="diagrama" viewBox="0 0 200 235" role="img" aria-label="Esquema visto desde arriba">
+        <rect x="1" y="1" width="198" height="233" fill="#FAF6EC" stroke="#CDBEA4" stroke-width="1"/>
+        <text x="100" y="14" text-anchor="middle" font-family="Jost" font-size="7" letter-spacing="1.5" fill="#8C6239">VISTO DESDE ARRIBA</text>
+        <!-- ventana -->
+        <rect x="42" y="24" width="116" height="16" fill="#EAF1F3" stroke="#8C6239" stroke-width="1.2"/>
+        <line x1="100" y1="24" x2="100" y2="40" stroke="#8C6239" stroke-width="1"/>
+        <line x1="42" y1="32" x2="158" y2="32" stroke="#8C6239" stroke-width=".6"/>
+        <text x="100" y="54" text-anchor="middle" font-family="Jost" font-size="7" letter-spacing="1" fill="#5F574B">VENTANA</text>
+        <!-- rayos -->
+        <line x1="60" y1="42" x2="96" y2="96" stroke="#C9A063" stroke-width=".7" stroke-dasharray="3 3"/>
+        <line x1="100" y1="42" x2="106" y2="96" stroke="#C9A063" stroke-width=".7" stroke-dasharray="3 3"/>
+        <line x1="140" y1="42" x2="118" y2="96" stroke="#C9A063" stroke-width=".7" stroke-dasharray="3 3"/>
+        <!-- frasco -->
+        <circle cx="107" cy="118" r="16" fill="#E4D3B2" stroke="#8C6239" stroke-width="1.2"/>
+        <rect x="103" y="105" width="8" height="8" fill="#C9A063" stroke="#8C6239" stroke-width=".8"/>
+        <text x="107" y="121" text-anchor="middle" font-family="Jost" font-size="6" fill="#5F574B">FRASCO</text>
+        <!-- carton -->
+        <rect x="38" y="96" width="18" height="44" fill="#FFFDF8" stroke="#8C6239" stroke-width="1.1" transform="rotate(-6 47 118)"/>
+        <text x="47" y="155" text-anchor="middle" font-family="Jost" font-size="6" fill="#5F574B">CARTÓN</text>
+        <!-- celular -->
+        <rect x="85" y="168" width="26" height="46" rx="3" fill="#231C15" stroke="#8C6239" stroke-width="1.2"/>
+        <rect x="88" y="173" width="20" height="32" fill="#3A2E22"/>
+        <circle cx="98" cy="209" r="1.6" fill="#C9A063"/>
+        <text x="98" y="228" text-anchor="middle" font-family="Jost" font-size="7" letter-spacing="1" fill="#5F574B">CELULAR</text>
+        <!-- mesa -->
+        <line x1="24" y1="78" x2="24" y2="160" stroke="#CDBEA4" stroke-width=".8"/>
+        <text x="17" y="122" text-anchor="middle" font-family="Jost" font-size="5.5" fill="#8B8172" transform="rotate(-90 17 122)">MESA</text>
+      </svg>
+      <figcaption>Esquema de la mesa</figcaption>
+    </figure>
+  </div>
+  <div class="aviso">
+    <p class="titulo-mini">El celular</p>
+    <p style="margin:0">Lente limpio, a la altura del frasco y zoom 2x en vez de acercarse. Tocá el frasco para enfocar y bajá un poco el brillo si se quema.</p>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">17</span></footer>
+</section>
+
+<!-- 9. FOTOS 2 -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>9 · Fotos que resaltan</span></header>
+  <p class="kicker">9 · Fotos que resaltan</p>
+  <h1>Que todas se parezcan</h1>
+  <div class="ejemplos">
+    <figure class="si">
+      <svg viewBox="0 0 240 160" role="img" aria-label="Ejemplo correcto">
+        <rect width="240" height="160" fill="#F7F2E8"/>
+        <rect x="0" y="0" width="66" height="160" fill="#FBF8F1"/>
+        <rect x="0" y="0" width="8" height="160" fill="#FDFBF6"/>
+        <ellipse cx="150" cy="128" rx="46" ry="7" fill="#E7DEC9"/>
+        <rect x="128" y="52" width="44" height="70" rx="4" fill="#D9B98A" stroke="#8C6239" stroke-width="1.4"/>
+        <rect x="140" y="38" width="20" height="16" rx="2" fill="#C9A063" stroke="#8C6239" stroke-width="1.2"/>
+        <rect x="136" y="76" width="28" height="22" fill="#F2EDE3" stroke="#8C6239" stroke-width=".8"/>
+        <text x="150" y="90" text-anchor="middle" font-family="Cinzel" font-size="6" fill="#8C6239">MC</text>
+        <text x="196" y="100" font-family="Jost" font-size="7" letter-spacing="1" fill="#6F8C6A">SÍ</text>
+      </svg>
+      <figcaption>Así sí: luz suave, fondo limpio</figcaption>
+    </figure>
+    <figure class="no">
+      <svg viewBox="0 0 240 160" role="img" aria-label="Ejemplo incorrecto">
+        <rect width="240" height="160" fill="#2C2620"/>
+        <circle cx="60" cy="30" r="18" fill="#F4E3B8" opacity=".75"/>
+        <rect x="30" y="98" width="40" height="50" fill="#4A3B2C"/>
+        <rect x="80" y="112" width="50" height="30" fill="#3A2E22"/>
+        <rect x="152" y="44" width="38" height="78" rx="4" fill="#6B4A2E" stroke="#201810" stroke-width="1.4"/>
+        <rect x="162" y="34" width="18" height="12" fill="#8C6239"/>
+        <rect x="150" y="72" width="44" height="9" fill="#F1D9A6" opacity=".85"/>
+        <text x="197" y="136" font-family="Jost" font-size="7" letter-spacing="1" fill="#E6A79C">NO</text>
+      </svg>
+      <figcaption>Así no: sombra dura, fondo cargado</figcaption>
+    </figure>
+  </div>
+  <h2>Igualdad para todo el catálogo</h2>
+  <ul class="lista">
+    <li>Misma distancia, mismo lugar y mismo horario para todas.</li>
+    <li>Foto vertical, con el frasco centrado.</li>
+    <li>El frasco ocupa cerca del 80% del alto.</li>
+    <li>Los testers se fotografían igual que los demás.</li>
+  </ul>
+  <div class="aviso">
+    <p class="titulo-mini">Antes de fotografiar todo</p>
+    <p style="margin:0">Probá con un perfume. Subilo, miralo en la web y recién después seguí con el resto.</p>
+  </div>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">18</span></footer>
+</section>
+
+<!-- 10. RUTINA -->
+<section class="pagina">
+  <header class="cab"><span>Guía de uso</span><span>10 · Rutina corta</span></header>
+  <p class="kicker">10 · Rutina corta</p>
+  <h1>Tres costumbres</h1>
+  <p class="entrada">Con esto, el panel se mantiene al día sin esfuerzo.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6mm;margin-top:8mm">
+    <div style="background:#E9E0CF;padding:7mm 5mm;border-top:1.2mm solid #8C6239">
+      <p class="titulo-mini">Cada venta</p>
+      <h2>Anotala en el momento</h2>
+      <p style="font-size:9.5pt;margin:0">Así el stock y los números quedan al día. Si el cliente paga en partes, cargá las cuotas propias.</p>
+    </div>
+    <div style="background:#E9E0CF;padding:7mm 5mm;border-top:1.2mm solid #8C6239">
+      <p class="titulo-mini">Cada semana</p>
+      <h2>Mirá cuotas y stock</h2>
+      <p style="font-size:9.5pt;margin:0">Entrá a Cuotas y filtrá Atrasadas. Después revisá los perfumes con poco stock en Productos.</p>
+    </div>
+    <div style="background:#E9E0CF;padding:7mm 5mm;border-top:1.2mm solid #8C6239">
+      <p class="titulo-mini">Cuando cambia el dólar</p>
+      <h2>Actualizá la cotización</h2>
+      <p style="font-size:9.5pt;margin:0">Ajustes → Cotización → Guardar ajustes. Los precios en pesos de la web cambian solos.</p>
+    </div>
+  </div>
+  <div class="regla"></div>
+  <p class="nota" style="font-size:13pt">Ante la duda, anotá la venta. Después se corrige con “Anular”.</p>
+  <footer class="pie"><span>Monza's Collection Fragrances</span><span class="n">19</span></footer>
+</section>
+
+<!-- CONTRATAPA -->
+<section class="pagina pagina--negra contratapa">
+  <div class="marco-oro">
+    <h1>¿Algo no funciona?</h1>
+    <p class="texto">Sacá una captura de la pantalla y avisá a quien armó la página. Contá qué estaban haciendo y qué mensaje apareció.</p>
+    <div class="linea"></div>
+    <p class="etiqueta">Contacto</p>
+  </div>
+</section>
+
+</body>
+</html>

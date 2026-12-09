@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Panel — Monza's Collection Fragrances</title>
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="../assets/logo/monograma.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script type="module" src="../js/admin/main.js"></script>
+</head>
+<body class="admin">
+  <section class="admin-login" id="login-vista">
+    <form class="login-caja marco" id="login-form" novalidate>
+      <img class="login-caja__logo" src="../assets/logo/monograma.png" alt="Monza's Collection Fragrances" width="96" height="96">
+      <h1>Panel</h1>
+      <p class="login-caja__marca">Monza's Collection Fragrances</p>
+      <label class="campo">
+        <span>Email</span>
+        <input id="login-email" type="email" autocomplete="username" required>
+      </label>
+      <label class="campo">
+        <span>Contraseña</span>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="aviso-error" id="login-error" role="alert"></p>
+      <button class="btn btn--lleno" id="login-boton" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <div class="admin-app" id="app-vista" hidden>
+    <header class="admin-header">
+      <div class="admin-header__marca">
+        <img src="../assets/logo/monograma.png" alt="" width="40" height="40">
+        <span>Panel</span>
+      </div>
+      <nav class="admin-nav" id="admin-nav" aria-label="Secciones del panel">
+        <button type="button" data-vista="inicio">Inicio</button>
+        <button type="button" data-vista="productos">Productos</button>
+        <button type="button" data-vista="ventas">Ventas</button>
+        <button type="button" data-vista="cuotas">Cuotas</button>
+        <button type="button" data-vista="comparaciones">Comparaciones</button>
+        <button type="button" data-vista="ajustes">Ajustes</button>
+      </nav>
+      <div class="admin-header__derecha">
+        <span class="admin-header__email" id="admin-email"></span>
+        <button type="button" class="btn btn--texto" id="cerrar-sesion">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="admin-main" id="vista" tabindex="-1"></main>
+  </div>
+
+  <dialog id="modal" class="modal" aria-labelledby="modal-titulo">
+    <div class="modal__caja marco">
+      <header class="modal__cab">
+        <h2 id="modal-titulo"></h2>
+        <button type="button" class="modal__cerrar" id="modal-cerrar" aria-label="Cerrar">×</button>
+      </header>
+      <div class="modal__cuerpo" id="modal-cuerpo"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

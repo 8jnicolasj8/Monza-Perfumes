@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320" width="200" height="320" role="img" aria-label="Frasco de perfume">
+  <defs>
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8C6239"/>
+      <stop offset=".5" stop-color="#C9A063"/>
+      <stop offset="1" stop-color="#F1D9A6"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#oro)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="82" y="26" width="36" height="36" rx="4"/>
+    <path d="M92 62v22h16V62"/>
+    <path d="M70 84h60c11 0 17 8 17 19v146c0 12-9 21-21 21H74c-12 0-21-9-21-21V103c0-11 6-19 17-19z"/>
+    <path d="M80 116h40" opacity=".45"/>
+    <path d="M64 250c14 8 58 8 72 0" opacity=".35"/>
+  </g>
+</svg>
