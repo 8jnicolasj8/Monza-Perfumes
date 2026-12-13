@@ -169,9 +169,9 @@ export default {
       campo('Texto de Quiénes somos', textoNosotros, 'campo--ancho'),
       campo('Hermano 1 · Nombre', hermano1Nombre),
       campo('Hermano 1 · Instagram', hermano1Instagram),
-      campo('Hermano 1 · Foto de perfil', foto1.caja),
       campo('Hermano 2 · Nombre', hermano2Nombre),
       campo('Hermano 2 · Instagram', hermano2Instagram),
+      campo('Hermano 1 · Foto de perfil', foto1.caja),
       campo('Hermano 2 · Foto de perfil', foto2.caja)
     );
 
