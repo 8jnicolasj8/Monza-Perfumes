@@ -8,8 +8,9 @@ import ventas from './ventas.js';
 import cuotas from './cuotas.js';
 import comparaciones from './comparaciones.js';
 import ajustes from './ajustes.js';
+import cuenta from './cuenta.js';
 
-const vistas = { inicio, productos, ventas, cuotas, comparaciones, ajustes };
+const vistas = { inicio, productos, ventas, cuotas, comparaciones, ajustes, cuenta };
 
 const loginVista = document.getElementById('login-vista');
 const appVista = document.getElementById('app-vista');

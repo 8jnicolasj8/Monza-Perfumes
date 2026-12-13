@@ -26,13 +26,34 @@ netlify.toml
    insert into public.admins (user_id)
    select id from auth.users where email in ('EMAIL1', 'EMAIL2');
    ```
-5. Completar `public/js/config.js` con la URL y la clave **anon/publishable** del proyecto
+5. `public/js/config.js` ya tiene la URL y la clave **anon/publishable** del proyecto
    (Project Settings → API). Nunca usar la clave `service_role`.
 6. El logo ya está en `public/assets/logo/` (`logo.png` y `monograma.png`).
 7. Probar en local: `npx serve public` y abrir `http://localhost:3000`. No abras `public/index.html` con doble clic (file://): el navegador bloquea los módulos ES y el catálogo no carga.
 8. Subir a Netlify (publicar la carpeta `public`, sin comando de build; `netlify.toml` ya lo define).
 9. Entrar a `/admin` → **Ajustes** y cargar WhatsApp, cotización, cuotas e Instagram.
 10. En **Productos**, completar ocasiones, acordes, descripciones, fotos y stock del catálogo.
+11. Cada una de las dos cuentas entra a `/admin` → **Mi cuenta** y cambia la contraseña provisoria.
+
+## Cuentas y contraseñas
+
+- Las dos cuentas se crean en **Authentication → Users** con una contraseña provisoria.
+- Cada persona cambia la suya en `/admin` → **Mi cuenta**. Pide la contraseña actual.
+  Cambiar la contraseña de una cuenta no afecta a la otra.
+- Si alguien olvida la contraseña, se la puede volver a asignar desde
+  **Authentication → Users** en Supabase.
+
+## Mantener el proyecto despierto
+
+El plan gratuito de Supabase pausa el proyecto después de 7 días sin actividad.
+`.github/workflows/supabase-keepalive.yml` consulta la base cada 2 días desde GitHub Actions,
+con un `curl` a `/rest/v1/ajustes`, para que el proyecto nunca se pause. No necesita llaves secretas:
+usa la clave pública que ya está en `js/config.js`.
+
+- Se puede probar a mano: pestaña **Actions** → **Supabase activo** → **Run workflow**.
+- GitHub desactiva los flujos programados si el repositorio pasa 60 días sin commits.
+  Hacer un commit de vez en cuando, o volver a activarlo desde **Actions**.
+- Si el proyecto ya está pausado, hay que reactivarlo desde el panel de Supabase.
 
 ## Notas
 
