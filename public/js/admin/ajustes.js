@@ -249,6 +249,8 @@ export default {
         if (errorGuardado) throw errorGuardado;
         foto1.limpiar();
         foto2.limpiar();
+        ajustes.hermano1_instagram = usuario1;
+        ajustes.hermano2_instagram = usuario2;
         await ctx.recargarAjustes();
         avisar('Ajustes guardados.');
       } catch (err) {
