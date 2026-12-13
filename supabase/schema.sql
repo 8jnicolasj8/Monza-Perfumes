@@ -17,7 +17,12 @@ create table public.ajustes (
   hermano1_nombre text not null default '',
   hermano1_instagram text not null default '',
   hermano2_nombre text not null default '',
-  hermano2_instagram text not null default ''
+  hermano2_instagram text not null default '',
+  -- Copia de la foto de perfil, atada al usuario de Instagram vigente.
+  hermano1_foto_url text,
+  hermano1_foto_usuario text,
+  hermano2_foto_url text,
+  hermano2_foto_usuario text
 );
 
 create table public.productos (
@@ -239,3 +244,16 @@ create policy "fotos admin editar" on storage.objects for update to authenticate
   using (bucket_id = 'productos' and public.es_admin());
 create policy "fotos admin borrar" on storage.objects for delete to authenticated
   using (bucket_id = 'productos' and public.es_admin());
+
+-- Avatares de los hermanos (Quiénes somos)
+insert into storage.buckets (id, name, public) values ('avatares', 'avatares', true)
+on conflict (id) do nothing;
+
+create policy "avatares admin ver" on storage.objects for select to authenticated
+  using (bucket_id = 'avatares' and public.es_admin());
+create policy "avatares admin subir" on storage.objects for insert to authenticated
+  with check (bucket_id = 'avatares' and public.es_admin());
+create policy "avatares admin editar" on storage.objects for update to authenticated
+  using (bucket_id = 'avatares' and public.es_admin());
+create policy "avatares admin borrar" on storage.objects for delete to authenticated
+  using (bucket_id = 'avatares' and public.es_admin());

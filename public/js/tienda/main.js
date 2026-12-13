@@ -174,8 +174,16 @@ function renderNosotros() {
     nombre.hidden = !valorNombre;
 
     if (imagen) {
-      if (usuario) {
-        // La foto se resuelve en una función de Netlify y cae al monograma si falla.
+      // La foto es una copia guardada en el sitio; si falta o falla, queda el monograma.
+      const fotoUrl = (app.ajustes?.[`hermano${numero}_foto_url`] || '').trim();
+      const fotoUsuario = (app.ajustes?.[`hermano${numero}_foto_usuario`] || '')
+        .trim()
+        .toLowerCase();
+      const fotoGuardada =
+        fotoUrl && usuario && fotoUsuario === usuario.toLowerCase() ? fotoUrl : '';
+      const fuente = fotoGuardada;
+
+      if (fuente) {
         imagen.onerror = () => {
           imagen.onerror = null;
           imagen.classList.remove('hermano__foto');
@@ -186,7 +194,7 @@ function renderNosotros() {
         imagen.classList.add('hermano__foto');
         imagen.alt = `Foto de perfil de @${usuario} en Instagram`;
         imagen.setAttribute('referrerpolicy', 'no-referrer');
-        imagen.src = `/api/instagram/${encodeURIComponent(usuario)}`;
+        imagen.src = fuente;
       } else {
         imagen.onerror = null;
         imagen.classList.remove('hermano__foto');
