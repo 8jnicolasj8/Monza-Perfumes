@@ -21,7 +21,7 @@ function sinFoto() {
   };
 }
 
-async function buscarFoto(usuario) {
+async function buscarFoto(usuario, diagnostico) {
   for (const agente of AGENTES) {
     const control = new AbortController();
     const temporizador = setTimeout(() => control.abort(), 8000);
@@ -35,11 +35,24 @@ async function buscarFoto(usuario) {
         redirect: 'follow',
         signal: control.signal
       });
-      if (!respuesta.ok) continue;
+      if (!respuesta.ok) {
+        if (diagnostico) diagnostico.push({ agente: agente.slice(0, 20), status: respuesta.status });
+        continue;
+      }
       const html = await respuesta.text();
       const coincidencia = html.match(
         /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i
       );
+      if (diagnostico) {
+        diagnostico.push({
+          agente: agente.slice(0, 20),
+          status: respuesta.status,
+          final: respuesta.url.slice(0, 100),
+          len: html.length,
+          og: Boolean(coincidencia),
+          title: html.match(/<title>([^<]*)<\/title>/i)?.[1]?.slice(0, 60) || null
+        });
+      }
       if (!coincidencia) continue;
 
       const foto = coincidencia[1].replaceAll('&amp;', '&');
@@ -68,8 +81,18 @@ exports.handler = async (event) => {
     .replace(/^@/, '');
   if (!USUARIO_VALIDO.test(usuario)) return sinFoto();
 
-  const foto = await buscarFoto(usuario);
-  if (!foto) return sinFoto();
+  const diagnostico = [];
+  const foto = await buscarFoto(usuario, diagnostico);
+  if (!foto) {
+    if (event.queryStringParameters?.debug === '1') {
+      return {
+        statusCode: 200,
+        headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+        body: JSON.stringify({ usuario, diagnostico }, null, 2)
+      };
+    }
+    return sinFoto();
+  }
 
   return {
     statusCode: 302,
