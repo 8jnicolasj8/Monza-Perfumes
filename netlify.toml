@@ -2,6 +2,16 @@
 [build]
   publish = "public"
 
+[functions]
+  directory = "netlify/functions"
+
+# Foto de perfil de Instagram para "Quiénes somos".
+[[redirects]]
+  from = "/api/instagram/:usuario"
+  to = "/.netlify/functions/instagram-avatar?usuario=:usuario"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

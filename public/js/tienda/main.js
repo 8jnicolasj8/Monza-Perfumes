@@ -8,6 +8,7 @@ import { crearCarrito } from './carrito.js';
 
 const CLAVE_MONEDA = 'monzas_moneda';
 const INSTAGRAM_MARCA = 'monzas_collections';
+const MONOGRAMA_HERMANO = 'assets/logo/monograma.png';
 
 const app = {
   productos: [],
@@ -165,11 +166,35 @@ function renderNosotros() {
     if (!tarjeta) return;
     const nombre = tarjeta.querySelector('.hermano__nombre');
     const enlace = tarjeta.querySelector('.hermano__instagram');
+    const imagen = tarjeta.querySelector('.hermano__circulo img');
     const valorNombre = (app.ajustes?.[`hermano${numero}_nombre`] || '').trim();
     const usuario = validarInstagram(app.ajustes?.[`hermano${numero}_instagram`] || '');
 
     nombre.textContent = valorNombre;
     nombre.hidden = !valorNombre;
+
+    if (imagen) {
+      if (usuario) {
+        // La foto se resuelve en una función de Netlify y cae al monograma si falla.
+        imagen.onerror = () => {
+          imagen.onerror = null;
+          imagen.classList.remove('hermano__foto');
+          imagen.alt = '';
+          imagen.removeAttribute('referrerpolicy');
+          imagen.src = MONOGRAMA_HERMANO;
+        };
+        imagen.classList.add('hermano__foto');
+        imagen.alt = `Foto de perfil de @${usuario} en Instagram`;
+        imagen.setAttribute('referrerpolicy', 'no-referrer');
+        imagen.src = `/api/instagram/${encodeURIComponent(usuario)}`;
+      } else {
+        imagen.onerror = null;
+        imagen.classList.remove('hermano__foto');
+        imagen.alt = '';
+        imagen.removeAttribute('referrerpolicy');
+        imagen.src = MONOGRAMA_HERMANO;
+      }
+    }
 
     if (usuario) {
       enlace.href = `https://www.instagram.com/${usuario}/`;
